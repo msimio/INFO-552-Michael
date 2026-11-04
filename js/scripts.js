@@ -23,6 +23,7 @@ mainMenu.addEventListener("click", () => {
 
 //Animate on scroll
 //figure out different animations/keyframes
+/*
 
 const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -37,9 +38,27 @@ const observer = new IntersectionObserver(entries => {
 
 
 //Duplicate this block for other animation types? Add to this block?
+
 document.querySelectorAll('.blogcontainer2').forEach(element => {
     observer.observe(element);
 });
+*/
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      // Check if the text element is entering the screen
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        // Optional: stop observing if you only want it to fade in once
+        observer.unobserve(entry.target); 
+      }
+    });
+  }, {
+    threshold: 0.15 // Triggers when 15% of the element is visible
+  });
+  
+  // Target all elements with the class and start tracking them
+  document.querySelectorAll('.scroll-fade').forEach((el) => observer.observe(el));
 
 
 const input1 = document.getElementById("myInput");
