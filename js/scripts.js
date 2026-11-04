@@ -50,7 +50,11 @@ const observer = new IntersectionObserver((entries) => {
       if (entry.isIntersecting) {
         entry.target.classList.add('is-visible');
         // Optional: stop observing if you only want it to fade in once
-        observer.unobserve(entry.target); 
+         
+      }
+      else {
+        // Remove class when element leaves viewport (creates the fade-out effect)
+        entry.target.classList.remove('is-visible');
       }
     });
   }, {
